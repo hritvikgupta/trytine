@@ -21,3 +21,17 @@ npm-debug.log*
 
 # fly
 .fly/
+
+# macOS Swift app (macos-app/) — build artifacts & the signed app bundle
+# NOTE: ClickyMine.app/Contents/Info.plist holds the OPENROUTER_API_KEY — never commit it.
+macos-app/.build/
+.build/
+.swiftpm/
+*.app/
+
+# python grounding server (grounding-server/)
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
