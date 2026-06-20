@@ -101,6 +101,16 @@ class Component extends DCLogic {
     octx.drawImage(this.img, 0, 0, this.cols, rows);
     const data = octx.getImageData(0, 0, this.cols, rows).data;
 
+    // "?sky" → ignore the figure entirely and fill the WHOLE grid with a blue sky + clouds.
+    const SKY_ONLY = /[?&]sky/.test(location.search);
+    // smooth value-noise (bilinear-interpolated hash) → soft cloud blobs that fill the area
+    const vnoise = (x, y) => {
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      const tl = this.hash(xi, yi), tr = this.hash(xi + 1, yi), bl = this.hash(xi, yi + 1), br = this.hash(xi + 1, yi + 1);
+      return (tl * (1 - u) + tr * u) * (1 - v) + (bl * (1 - u) + br * u) * v;
+    };
+    const fbm = (x, y) => 0.6 * vnoise(x / 9, y / 7) + 0.3 * vnoise(x / 4, y / 3.5) + 0.1 * vnoise(x / 2, y / 2);
     this.tiles = [];
     for (let ry = 0; ry < rows; ry++) {
       for (let rx = 0; rx < this.cols; rx++) {
@@ -123,15 +133,24 @@ class Component extends DCLogic {
         const hs = this.hash(rx + 3.7, ry + 9.1);
         // keep EVERY blue sky tile (never skip it) so the blueness stays strong; only the plain
         // cream / cloud cells thin out a little
-        const skip = isSky ? false : (airy ? hs > 0.9 : hs > 0.985);
+        let skip, cr, cg, cb;
+        if (SKY_ONLY) {
+          // procedural sky that fills the ENTIRE section — blue with soft cloud blobs
+          const n = fbm(rx, ry);
+          if (n > 0.60)      { cr = 246; cg = 247; cb = 249; }   // cloud
+          else if (n > 0.52) { cr = 200; cg = 216; cb = 250; }   // cloud edge (pale blue)
+          else               { cr = 126; cg = 162; cb = 238; }   // blue sky
+          skip = (n > 0.60) ? (hs > 0.86) : false;               // a little airiness inside the clouds
+        } else {
+          skip = isSky ? false : (airy ? hs > 0.9 : hs > 0.985);
+          // nudge blue sky tiles a touch more saturated so the blueness reads strongly even at low res
+          cr = isSky ? Math.round(r * 0.78) : r;
+          cg = isSky ? Math.round(g * 0.86) : g;
+          cb = isSky ? Math.min(255, Math.round(b * 1.08)) : b;
+        }
         // a sparse few blocks become "movers" that drift left and dissolve
         const mover = this.hash(rx + 5.13, ry + 1.27) < 0.05;
         const ph0 = this.hash(rx + 2.1, ry + 8.4) * 4200;
-
-        // nudge blue sky tiles a touch more saturated so the blueness reads strongly even at low res
-        const cr = isSky ? Math.round(r * 0.78) : r;
-        const cg = isSky ? Math.round(g * 0.86) : g;
-        const cb = isSky ? Math.min(255, Math.round(b * 1.08)) : b;
 
         this.tiles.push({
           hx: rx * tile + tile / 2,

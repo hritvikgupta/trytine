@@ -3,6 +3,7 @@ import { EarlyAccessProvider } from "./components/EarlyAccess";
 import { Hero } from "./components/Hero";
 import { Demo } from "./components/Demo";
 import { Modes } from "./components/Modes";
+import { Voice } from "./components/Voice";
 import { UseCases } from "./components/UseCases";
 import { Capabilities } from "./components/Capabilities";
 import { Control } from "./components/Control";
@@ -32,8 +33,9 @@ export default function App() {
         >
           <Hero />
           <Demo />
-          <UseCases />
           <Modes />
+          <Voice />
+          <UseCases />
           <Capabilities />
           <Control />
           <CTA />
