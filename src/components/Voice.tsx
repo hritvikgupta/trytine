@@ -23,18 +23,9 @@ export function Voice() {
             borderRadius: 16,
             overflow: "hidden",
             border: `1px solid ${C.faint}`,
-            background: C.bg,
+            background: "#a9cfee url(/clouds.jpg) center / cover no-repeat",
           }}
         >
-          {/* pixel-block sky background (same field as the hero / modes) */}
-          <iframe
-            src="/pixel-assemble.html?sky"
-            title=""
-            aria-hidden="true"
-            scrolling="no"
-            tabIndex={-1}
-            style={{ position: "absolute", top: 0, left: "-10%", width: "120%", height: "100%", border: "none", display: "block", pointerEvents: "none" }}
-          />
           <iframe
             src="/voice-demo.html"
             title="Talk to Tine"

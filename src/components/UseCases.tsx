@@ -179,7 +179,22 @@ export function UseCases() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", borderBottom: `1px solid ${C.faint}` }}>
         <div style={{ borderRight: `1px solid ${C.faint}` }}>
           <MockCell>
-            <VideoFrame src="/perch-inline.mp4" aspect="16 / 10" onExpand={() => setExpanded("/perch-inline.mp4")} />
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                aspectRatio: "16 / 10",
+                borderRadius: 11,
+                overflow: "hidden",
+                background: "#a9cfee url(/clouds.jpg) center / cover no-repeat",
+              }}
+            >
+              <iframe
+                src="/inline-demo.html"
+                title="Inline writing"
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: "none", display: "block", background: "transparent" }}
+              />
+            </div>
           </MockCell>
         </div>
         <Copy
@@ -201,7 +216,22 @@ export function UseCases() {
           />
         </div>
         <MockCell>
-          <VideoFrame src="/perch-island.mp4" aspect="3324 / 2160" onExpand={() => setExpanded("/perch-island.mp4")} />
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              aspectRatio: "3324 / 2160",
+              borderRadius: 11,
+              overflow: "hidden",
+              background: "#a9cfee url(/clouds.jpg) center / cover no-repeat",
+            }}
+          >
+            <iframe
+              src="/island-demo.html"
+              title="Run a task from the island"
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: "none", display: "block", background: "transparent" }}
+            />
+          </div>
         </MockCell>
       </div>
 
@@ -209,7 +239,22 @@ export function UseCases() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
         <div style={{ borderRight: `1px solid ${C.faint}` }}>
           <MockCell>
-            <VideoFrame src="/perch-teach.mp4" aspect="3324 / 2160" onExpand={() => setExpanded("/perch-teach.mp4")} />
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                aspectRatio: "3324 / 2160",
+                borderRadius: 11,
+                overflow: "hidden",
+                background: "#a9cfee url(/clouds.jpg) center / cover no-repeat",
+              }}
+            >
+              <iframe
+                src="/teach-demo.html"
+                title="Teach Tine a skill"
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: "none", display: "block", background: "transparent" }}
+              />
+            </div>
           </MockCell>
         </div>
         <Copy

@@ -48,7 +48,7 @@ export function Modes() {
         ))}
       </div>
 
-      {/* the live notch animation — full width below the tabs, over the same pixel-block field as the hero */}
+      {/* the live notch animation — full width below the tabs, over the cloud background */}
       <div style={{ padding: 26 }}>
         <div
           style={{
@@ -57,19 +57,9 @@ export function Modes() {
             aspectRatio: "1200 / 800",
             borderRadius: 16,
             overflow: "hidden",
-            background: C.bg,
+            background: "#a9cfee url(/clouds.jpg) center / cover no-repeat",
           }}
         >
-          {/* pixel-block background (same living tile field as the hero) */}
-          <iframe
-            src="/pixel-assemble.html?sky"
-            title=""
-            aria-hidden="true"
-            scrolling="no"
-            tabIndex={-1}
-            style={{ position: "absolute", top: 0, left: "-10%", width: "120%", height: "100%", border: "none", display: "block", pointerEvents: "none" }}
-          />
-          {/* the notch demo on top (transparent background) */}
           <iframe
             src="/notch-demo.html"
             title="Tine in action"

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { C, mono } from "../lib/theme";
 import { Eyebrow } from "./ui";
+import { AsciiTexture } from "./AsciiTexture";
 
 export function Demo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -36,19 +37,12 @@ export function Demo() {
         style={{
           position: "relative",
           overflow: "hidden",
-          background: C.bg,
+          background: C.softBlue,
           padding: "clamp(20px,2.4vw,32px) clamp(16px,2vw,28px)",
+          boxShadow: "inset 0 0 0 1px rgba(58,108,176,0.28)",
         }}
       >
-        {/* pixel-block sky background (same field as the hero / modes) */}
-        <iframe
-          src="/pixel-assemble.html?sky"
-          title=""
-          aria-hidden="true"
-          scrolling="no"
-          tabIndex={-1}
-          style={{ position: "absolute", top: 0, left: "-10%", width: "120%", height: "100%", border: "none", display: "block", pointerEvents: "none" }}
-        />
+        <AsciiTexture color={C.softBlueTexture} />
         <div
           style={{
             position: "relative",

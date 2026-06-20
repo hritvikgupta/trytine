@@ -9,30 +9,18 @@ export function CTA() {
       id="cta"
       style={{ position: "relative", background: C.softBlue, color: C.ink, overflow: "hidden", borderTop: `1px solid ${C.faint}` }}
     >
-      {/* the pixel coder scene as the section background */}
+      {/* cloud image as the section background */}
       <div
         aria-hidden
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage: "url(/assets/coder-small.png)",
+          backgroundImage: "url(/clouds.jpg)",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
         }}
       />
-      {/* top-heavy scrim: nearly solid at the top so the headline + button read clearly,
-          fading to fully transparent at the bottom so the scene shows at full opacity */}
-      <div
-        aria-hidden
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "linear-gradient(180deg, rgba(250,248,243,0.96) 0%, rgba(250,248,243,0.9) 30%, rgba(250,248,243,0.55) 62%, rgba(250,248,243,0.12) 86%, rgba(250,248,243,0) 100%)",
-        }}
-      />
-
       <div style={{ position: "relative", zIndex: 2, padding: "62px 32px 104px", textAlign: "center" }}>
         <h2 style={{ fontWeight: 400, fontSize: "clamp(26px,3.6vw,48px)", lineHeight: 1.0, letterSpacing: "-0.02em" }}>
           Give your cursor a sidekick.
