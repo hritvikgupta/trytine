@@ -40,11 +40,9 @@ Tine lives beside your cursor as a lightweight macOS menu-bar app. It sees your 
 
 <div align="center">
 
-<video src="public/perch-demo.mp4" width="100%" controls poster="public/perch-poster.jpg">
-  Your browser doesn't support inline video — download it directly: <a href="public/perch-demo.mp4">public/perch-demo.mp4</a>
-</video>
+<img src="public/perch-demo.gif" width="100%" alt="Tine demo">
 
-*If the player above doesn't render inline on GitHub, open it directly: [`public/perch-demo.mp4`](public/perch-demo.mp4)*
+*Full-resolution version: [`public/perch-demo.mp4`](public/perch-demo.mp4)*
 
 </div>
 
@@ -52,15 +50,17 @@ Tine lives beside your cursor as a lightweight macOS menu-bar app. It sees your 
 
 | Island mode | Inline mode | Teach mode |
 |---|---|---|
-| <video src="public/perch-island.mp4" width="260" controls></video> | <video src="public/perch-inline.mp4" width="260" controls></video> | <video src="public/perch-teach.mp4" width="260" controls></video> |
+| <img src="public/perch-island.gif" width="260"> | <img src="public/perch-inline.gif" width="260"> | <img src="public/perch-teach.gif" width="260"> |
 | Notch-native activity feed that shows what Tine is watching and doing. | Summon Tine at your text cursor (`⌃⌥K`) to draft or fix text in place. | Show Tine a workflow once — it picks up the pattern for next time. |
 
 **Real tasks, start to finish:**
 
 | Task 1 | Task 2 | Task 3 |
 |---|---|---|
-| <video src="public/perch-task-1.mp4" width="260" controls></video> | <video src="public/perch-task-2.mp4" width="260" controls></video> | <video src="public/perch-task-3.mp4" width="260" controls></video> |
+| <img src="public/perch-task-1.gif" width="260"> | <img src="public/perch-task-2.gif" width="260"> | <img src="public/perch-task-3.gif" width="260"> |
 | Booking a calendar slot end-to-end. | A multi-step web task. | A multi-app task. |
+
+Full-resolution `.mp4` versions of every clip above are in [`public/`](public), if you'd rather watch at native quality/audio.
 
 ## Screenshots
 
