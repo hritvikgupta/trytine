@@ -45,4 +45,4 @@ Open a [GitHub issue](https://github.com/hritvikgupta/trytine/issues). For bugs,
 
 ## License
 
-By contributing, you agree your contributions will be licensed under the project's [MIT License](LICENSE).
+By contributing, you agree your contributions will be licensed under the project's [PolyForm Noncommercial License 1.0.0](LICENSE).
