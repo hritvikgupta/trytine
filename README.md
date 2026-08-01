@@ -48,9 +48,7 @@ Tine lives beside your cursor as a lightweight macOS menu-bar app. It sees your 
 
 </div>
 
-<details>
-<summary><strong>More demo clips</strong> (island mode, inline mode, teaching a new skill)</summary>
-<br>
+### More demos
 
 | Island mode | Inline mode | Teach mode |
 |---|---|---|
@@ -62,8 +60,7 @@ Tine lives beside your cursor as a lightweight macOS menu-bar app. It sees your 
 | Task 1 | Task 2 | Task 3 |
 |---|---|---|
 | <video src="public/perch-task-1.mp4" width="260" controls></video> | <video src="public/perch-task-2.mp4" width="260" controls></video> | <video src="public/perch-task-3.mp4" width="260" controls></video> |
-
-</details>
+| Booking a calendar slot end-to-end. | A multi-step web task. | A multi-app task. |
 
 ## Screenshots
 
