@@ -1,9 +1,9 @@
 {
-  "name": "perch-landing",
+  "name": "tine-landing",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Marketing landing page for Perch — a second cursor that does the work.",
+  "description": "Marketing landing page for Tine — a second cursor that does the work.",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

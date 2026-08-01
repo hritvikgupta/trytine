@@ -1,26 +1,33 @@
-# ClickyMine
+# Tine macOS app (codename: ClickyMine)
 
-A from-scratch, HeyClicky-style on-screen AI buddy for macOS. No cloning — our own code.
+The macOS app behind [Tine](../README.md) — a from-scratch, on-screen AI buddy. `ClickyMine`
+is the Swift module/target name (SwiftPM has no per-package namespacing, so it lives on in
+`Package.swift` and imports); the shipped product is called **Tine**.
 
-A blue triangle "companion cursor" lives on a transparent, click-through overlay above every
-window. You ask a question, it screenshots your screen, sends it to Claude (vision), then
-**speaks** the answer and **glides the triangle to point** at the right spot. Your real cursor
+A companion cursor lives on a transparent, click-through overlay above every window. You ask
+a question, it screenshots your screen, sends it to an LLM (vision) over OpenRouter, then
+**speaks** the answer and **glides the cursor to point** at the right spot. Your real cursor
 keeps working normally underneath.
 
 ## What it does today (MVP)
 - ⌃⌥Space (Control+Option+Space) or the menu-bar ▲ → ask a question
 - Captures the main display (downscaled 1280px / JPEG 80%, the Clicky recipe)
-- Claude returns `{say, x, y, point}` → speaks via system TTS + points the triangle
+- The model returns `{say, x, y, point}` → speaks via system TTS + points the cursor
 - Pure pointing (no auto-clicking yet) — safe, like a tutor's hand
 
 ## Run it
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
-cd ~/clicky-mine
+git clone https://github.com/hritvikgupta/trytine.git
+cd trytine/macos-app
+
+export OPENROUTER_API_KEY=sk-or-...
 swift run
 ```
 First launch macOS will ask for **Screen Recording** and **Accessibility** permissions
 (System Settings → Privacy & Security). Grant both, then relaunch.
+
+See the [root README](../README.md) for the full env var reference (`LLM_MODEL`, `CU_MODEL`,
+`OPENROUTER_BASE_URL`, …) and the rest of the monorepo (landing page, grounding server).
 
 ## Architecture
 The code is organized into layers (under `Sources/ClickyMine/`), separating the app shell,

@@ -1,9 +1,10 @@
 #!/bin/zsh
 # Start the grounding FastAPI service on :8799.
-# Reads OPENROUTER_API_KEY from ClickyMine's Info.plist so litellm's openrouter/ models work.
+# Reads OPENROUTER_API_KEY from ClickyMine's Info.plist (if built as an app) so litellm's
+# openrouter/ models work, falling back to whatever is already in the environment.
 cd "$(dirname "$0")" || exit 1
 
-PLIST="/Users/hritvik/perch-landing/macos-app/ClickyMine.app/Contents/Info.plist"
+PLIST="$(dirname "$0")/../macos-app/.build/release/ClickyMine.app/Contents/Info.plist"
 if [ -z "$OPENROUTER_API_KEY" ] && [ -f "$PLIST" ]; then
   export OPENROUTER_API_KEY="$(/usr/libexec/PlistBuddy -c 'Print :LSEnvironment:OPENROUTER_API_KEY' "$PLIST" 2>/dev/null)"
 fi
