@@ -20,27 +20,28 @@ export default function App() {
           color: C.ink,
           fontFamily: sans,
           overflowX: "hidden",
-          padding: "0 24px",
         }}
       >
-        <div
-          style={{
-            maxWidth: 1240,
-            margin: "0 auto",
-            borderLeft: `1px solid ${C.faint}`,
-            borderRight: `1px solid ${C.faint}`,
-          }}
-        >
-          <Hero />
-          <Demo />
-          <Modes />
-          <Voice />
-          <UseCases />
-          <Capabilities />
-          <Control />
-          <CTA />
-          <Footer />
+        <div style={{ padding: "0 24px" }}>
+          <div
+            style={{
+              maxWidth: 1240,
+              margin: "0 auto",
+              borderLeft: `1px solid ${C.faint}`,
+              borderRight: `1px solid ${C.faint}`,
+            }}
+          >
+            <Hero />
+            <Demo />
+            <Modes />
+            <Voice />
+            <UseCases />
+            <Capabilities />
+            <Control />
+            <CTA />
+          </div>
         </div>
+        <Footer />
       </div>
     </EarlyAccessProvider>
   );

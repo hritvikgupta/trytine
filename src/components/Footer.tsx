@@ -1,6 +1,6 @@
-import { C, mono } from "../lib/theme";
+import { mono } from "../lib/theme";
 
-const SOCIALS = [
+const SOCIALS: { label: string; path: string; size: number }[] = [
   {
     label: "X",
     path: "M18.24 2H21.5l-7.5 8.57L23 22h-6.84l-5.36-7-6.13 7H1.4l8.02-9.17L1 2h7l4.84 6.4L18.24 2zm-1.2 18h1.9L7.04 4H5l12.04 16z",
@@ -23,42 +23,45 @@ export function Footer() {
     <footer
       style={{
         position: "relative",
-        background: C.bg,
-        backgroundImage: "radial-gradient(rgba(26,23,20,0.1) 1px,transparent 1px)",
+        background: "#0d0d0c",
+        backgroundImage: "radial-gradient(rgba(250,248,243,0.06) 1px, transparent 1px)",
         backgroundSize: "22px 22px",
-        borderTop: `1px solid ${C.faint}`,
-        padding: "38px 32px 24px",
+        borderTop: "1px solid rgba(250,248,243,0.08)",
+        padding: "38px 56px 24px",
         overflow: "hidden",
+        color: "#faf8f3",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 18, fontFamily: mono, fontSize: 12, color: C.sub, flexWrap: "wrap" }}>
-        <span style={{ whiteSpace: "nowrap" }}>San Francisco · Remote-first</span>
-        <span style={{ color: "rgba(26,23,20,0.22)" }}>|</span>
-        <span>hello@trytine.com</span>
-      </div>
-
-      <div style={{ textAlign: "center", padding: "10px 0 4px" }}>
-        <span style={{ fontWeight: 800, fontSize: "clamp(72px,18vw,220px)", letterSpacing: "-0.05em", lineHeight: 0.82, color: C.ink }}>
-          tine
-        </span>
-      </div>
-
-      <div style={{ height: 1, background: "rgba(26,23,20,0.13)", margin: "6px 0 16px" }} />
-
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
-        <span style={{ fontFamily: mono, fontSize: 11, color: C.sub, whiteSpace: "nowrap" }}>© 2026 Tine Computer, Inc.</span>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {SOCIALS.map((s) => (
-            <a key={s.label} href="#" aria-label={s.label} style={{ display: "flex" }}>
-              <svg width={s.size} height={s.size} viewBox="0 0 24 24" fill="#3a352e">
-                <path d={s.path} />
-              </svg>
-            </a>
-          ))}
+      <div style={{ maxWidth: 1240, margin: "0 auto" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 18, fontFamily: mono, fontSize: 12, color: "rgba(250,248,243,0.55)", flexWrap: "wrap" }}>
+          <span style={{ whiteSpace: "nowrap" }}>San Francisco &middot; Remote-first</span>
+          <span style={{ color: "rgba(250,248,243,0.18)" }}>|</span>
+          <span>hello@trytine.com</span>
         </div>
-        <a href="#" className="hv-link" style={{ fontFamily: mono, fontSize: 11, color: C.sub, textDecoration: "none" }}>
-          Privacy &amp; Terms
-        </a>
+
+        <div style={{ textAlign: "center", padding: "10px 0 4px" }}>
+          <span style={{ fontWeight: 800, fontSize: "clamp(72px,18vw,220px)", letterSpacing: "-0.05em", lineHeight: 0.82, color: "#faf8f3" }}>
+            tine
+          </span>
+        </div>
+
+        <div style={{ height: 1, background: "rgba(250,248,243,0.1)", margin: "6px 0 16px" }} />
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
+          <span style={{ fontFamily: mono, fontSize: 11, color: "rgba(250,248,243,0.5)", whiteSpace: "nowrap" }}>&copy; 2026 Tine Computer, Inc.</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            {SOCIALS.map((s) => (
+              <a key={s.label} href="#" aria-label={s.label} style={{ display: "flex" }}>
+                <svg width={s.size} height={s.size} viewBox="0 0 24 24" fill="rgba(250,248,243,0.7)">
+                  <path d={s.path} />
+                </svg>
+              </a>
+            ))}
+          </div>
+          <a href="#" className="hv-link" style={{ fontFamily: mono, fontSize: 11, color: "rgba(250,248,243,0.5)", textDecoration: "none" }}>
+            Privacy &amp; Terms
+          </a>
+        </div>
       </div>
     </footer>
   );
