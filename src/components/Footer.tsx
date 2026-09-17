@@ -56,6 +56,9 @@ export function Footer() {
             </a>
           ))}
         </div>
+        <a href="/docs" className="hv-link" style={{ fontFamily: mono, fontSize: 11, color: C.sub, textDecoration: "none" }}>
+          Docs
+        </a>
         <a href="#" className="hv-link" style={{ fontFamily: mono, fontSize: 11, color: C.sub, textDecoration: "none" }}>
           Privacy &amp; Terms
         </a>

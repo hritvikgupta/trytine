@@ -54,6 +54,80 @@ body {
   }
 }
 
+/* ── Docs page styles ── */
+.docs-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #3a352e;
+}
+.docs-body p {
+  margin: 0 0 14px;
+}
+.docs-body h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+.docs-body ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+.docs-body li {
+  margin: 0 0 5px;
+}
+.docs-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.docs-body th,
+.docs-body td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(26, 23, 20, 0.12);
+}
+.docs-body th {
+  font-weight: 600;
+  color: #1a1714;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.docs-card {
+  background: rgba(26, 23, 20, 0.02);
+  border: 1px solid rgba(26, 23, 20, 0.1);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 0 0 14px;
+}
+.docs-card h4 {
+  margin: 0 0 8px;
+}
+.docs-card p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.docs-card p:last-child {
+  margin: 0;
+}
+.docs-card ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.docs-callout {
+  background: #a9cfee;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #1a1714;
+}
+
 /* hover utilities (replace the source's custom style-hover attribute) */
 .hv-brand:hover {
   background: #93c0e8 !important;
